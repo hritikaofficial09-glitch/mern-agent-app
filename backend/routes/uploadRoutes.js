@@ -1,0 +1,7 @@
+const router = require("express").Router();
+const upload = require("../middleware/upload");
+const { uploadFile } = require("../controllers/uploadController");
+
+router.post("/", upload.single("file"), uploadFile);
+
+module.exports = router;
